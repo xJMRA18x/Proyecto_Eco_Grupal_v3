@@ -1063,6 +1063,23 @@ while running:
     # ======================================================
 
     elif estado == "jugando":
+        
+        if game_over_sonido == True:
+            pygame.mixer.music.stop()
+            pygame.mixer.music.play()
+
+            sonido_ambiente = cargar_sonido(
+                    "ambient.ogg",
+                    0.8
+                )
+            # Cargar la música de Game Over
+            pygame.mixer.music.load(
+                str(CARPETA_SONIDOS / "ambient.ogg")
+            )
+            # Reproducir efectos
+            reproducir_sonido(sonido_ambiente)
+            
+            game_over_sonido = False
 
         jugador_se_movio = jugador.mover(
             nivel.PAREDES
@@ -1259,13 +1276,14 @@ while running:
             # Detener la música del juego
             pygame.mixer.music.stop()
 
+            """         
             # Cargar la música de Game Over
             pygame.mixer.music.load(
                 str(CARPETA_SONIDOS / "dark_final.mp3")
             )
             pygame.mixer.music.set_volume(0.6)
             pygame.mixer.music.play()
-
+            """
             # Reproducir efectos
             reproducir_sonido(sonido_game_over)
             reproducir_sonido(sonido_triste)
