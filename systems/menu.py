@@ -398,10 +398,6 @@ def dibujar_instrucciones(
             "Emitir un pulso sonoro para revelar el entorno."
         ),
         (
-            "ORBES",
-            "Recogerlos para obtener luz temporal."
-        ),
-        (
             "ENEMIGOS",
             "Evita hacer ruido cuando estén cerca."
         ),
